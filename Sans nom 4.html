@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+	<title></title>
+	<meta name="generator" content="LibreOffice 25.2.7.2 (Windows)"/>
+	<meta name="created" content="2026-02-02T18:09:04.101571700"/>
+	<meta name="changed" content="2026-02-02T18:14:01.631789500"/>
+</head>
+<body lang="fr-FR" dir="ltr"><p>&lt;!DOCTYPE html&gt;</p>
+<p>&lt;html lang=&quot;fr&quot;&gt;</p>
+<p>&lt;head&gt;</p>
+<p>  &lt;meta charset=&quot;UTF-8&quot;&gt;</p>
+<p>  &lt;title&gt;Jeu Nutri-Score&lt;/title&gt;</p>
+<p>  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
+initial-scale=1.0&quot;&gt;</p>
+<p>  &lt;style&gt;</p>
+<p>    body {</p>
+<p>      font-family: Arial, sans-serif;</p>
+<p>      background: #f5f7fa;</p>
+<p>      display: flex;</p>
+<p>      justify-content: center;</p>
+<p>      align-items: center;</p>
+<p>      height: 100vh;</p>
+<p>    }</p>
+<p><br/>
+<br/>
+
+</p>
+<p>    .game-container {</p>
+<p>      background: white;</p>
+<p>      padding: 20px;</p>
+<p>      border-radius: 15px;</p>
+<p>      width: 90%;</p>
+<p>      max-width: 400px;</p>
+<p>      text-align: center;</p>
+<p>      box-shadow: 0 4px 10px rgba(0,0,0,0.1);</p>
+<p>    }</p>
+<p><br/>
+<br/>
+
+</p>
+<p>    h1 {</p>
+<p>      font-size: 1.5rem;</p>
+<p>    }</p>
+<p><br/>
+<br/>
+
+</p>
+<p>    .food {</p>
+<p>      font-size: 1.3rem;</p>
+<p>      margin: 15px 0;</p>
+<p>    }</p>
+<p><br/>
+<br/>
+
+</p>
+<p>    button {</p>
+<p>      padding: 10px;</p>
+<p>      margin: 5px;</p>
+<p>      width: 60px;</p>
+<p>      border: none;</p>
+<p>      border-radius: 8px;</p>
+<p>      font-size: 1rem;</p>
+<p>      cursor: pointer;</p>
+<p>    }</p>
+<p><br/>
+<br/>
+
+</p>
+<p>    .result {</p>
+<p>      margin-top: 10px;</p>
+<p>      font-weight: bold;</p>
+<p>    }</p>
+<p><br/>
+<br/>
+
+</p>
+<p>    .score {</p>
+<p>      margin-top: 10px;</p>
+<p>      font-size: 0.9rem;</p>
+<p>    }</p>
+<p>  &lt;/style&gt;</p>
+<p>&lt;/head&gt;</p>
+<p>&lt;body&gt;</p>
+<p><br/>
+<br/>
+
+</p>
+<p>&lt;div class=&quot;game-container&quot;&gt;</p>
+<p>  &lt;h1&gt;🍎 Jeu Nutri-Score&lt;/h1&gt;</p>
+<p>  &lt;p&gt;Classe l'aliment selon son Nutri-Score&lt;/p&gt;</p>
+<p>  &lt;div class=&quot;food&quot; id=&quot;food&quot;&gt;&lt;/div&gt;</p>
+<p><br/>
+<br/>
+
+</p>
+<p>  &lt;div&gt;</p>
+<p>    &lt;button onclick=&quot;checkAnswer('A')&quot;&gt;A&lt;/button&gt;</p>
+<p>    &lt;button onclick=&quot;checkAnswer('B')&quot;&gt;B&lt;/button&gt;</p>
+<p>    &lt;button onclick=&quot;checkAnswer('C')&quot;&gt;C&lt;/button&gt;</p>
+<p>    &lt;button onclick=&quot;checkAnswer('D')&quot;&gt;D&lt;/button&gt;</p>
+<p>    &lt;button onclick=&quot;checkAnswer('E')&quot;&gt;E&lt;/button&gt;</p>
+<p>  &lt;/div&gt;</p>
+<p><br/>
+<br/>
+
+</p>
+<p>  &lt;div class=&quot;result&quot; id=&quot;result&quot;&gt;&lt;/div&gt;</p>
+<p>  &lt;div class=&quot;score&quot; id=&quot;score&quot;&gt;&lt;/div&gt;</p>
+<p>&lt;/div&gt;</p>
+<p><br/>
+<br/>
+
+</p>
+<p>&lt;script&gt;</p>
+<p>  const foods = [</p>
+<p>    { name: &quot;Carottes crues&quot;, score: &quot;A&quot; },</p>
+<p>    { name: &quot;Céréales chocolatées&quot;, score: &quot;D&quot;
+},</p>
+<p>    { name: &quot;Pizza surgelée&quot;, score: &quot;C&quot; },</p>
+<p>    { name: &quot;Pomme&quot;, score: &quot;A&quot; },</p>
+<p>    { name: &quot;Soda&quot;, score: &quot;E&quot; },</p>
+<p>    { name: &quot;Yaourt nature&quot;, score: &quot;B&quot; },</p>
+<p>    { name: &quot;Frites&quot;, score: &quot;D&quot; },</p>
+<p>    { name: &quot;Saumon&quot;, score: &quot;B&quot; },</p>
+<p>    { name: &quot;Biscuits industriels&quot;, score: &quot;E&quot;
+},</p>
+<p>    { name: &quot;Pain complet&quot;, score: &quot;B&quot; }</p>
+<p>  ];</p>
+<p><br/>
+<br/>
+
+</p>
+<p>  let current = 0;</p>
+<p>  let points = 0;</p>
+<p><br/>
+<br/>
+
+</p>
+<p>  const foodEl = document.getElementById(&quot;food&quot;);</p>
+<p>  const resultEl = document.getElementById(&quot;result&quot;);</p>
+<p>  const scoreEl = document.getElementById(&quot;score&quot;);</p>
+<p><br/>
+<br/>
+
+</p>
+<p>  function loadFood() {</p>
+<p>    if (current &lt; foods.length) {</p>
+<p>      foodEl.textContent = foods[current].name;</p>
+<p>      resultEl.textContent = &quot;&quot;;</p>
+<p>      scoreEl.textContent = `Score : ${points} / ${foods.length}`;</p>
+<p>    } else {</p>
+<p>      foodEl.textContent = &quot;🎉 Jeu terminé !&quot;;</p>
+<p>      resultEl.textContent = `Ton score final : ${points} /
+${foods.length}`;</p>
+<p>      scoreEl.textContent = &quot;&quot;;</p>
+<p>    }</p>
+<p>  }</p>
+<p><br/>
+<br/>
+
+</p>
+<p>  function checkAnswer(answer) {</p>
+<p>    if (current &gt;= foods.length) return;</p>
+<p><br/>
+<br/>
+
+</p>
+<p>    if (answer === foods[current].score) {</p>
+<p>      resultEl.textContent = &quot;✅ Bonne réponse !&quot;;</p>
+<p>      points++;</p>
+<p>    } else {</p>
+<p>      resultEl.textContent = `❌ Faux ! Bonne réponse :
+${foods[current].score}`;</p>
+<p>    }</p>
+<p><br/>
+<br/>
+
+</p>
+<p>    current++;</p>
+<p><br/>
+<br/>
+
+</p>
+<p>    setTimeout(loadFood, 800);</p>
+<p>  }</p>
+<p><br/>
+<br/>
+
+</p>
+<p>  loadFood();</p>
+<p>&lt;/script&gt;</p>
+<p><br/>
+<br/>
+
+</p>
+<p>&lt;/body&gt;</p>
+<p>&lt;/html&gt;</p>
+</body>
+</html>
